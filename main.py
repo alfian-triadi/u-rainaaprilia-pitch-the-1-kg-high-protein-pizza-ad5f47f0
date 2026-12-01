@@ -19,9 +19,14 @@ PITCH = (
 
 
 def main() -> None:
+    # Gate self-check (RULES.txt): UTF-8 text of 1 to 600 characters,
+    # not only white space.
+    text = PITCH.strip()
+    assert 1 <= len(text) <= 600, f"pitch length {len(text)} outside 1-600"
+    assert text, "pitch must not be blank"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(PITCH)
+        f.write(text)
 
 
 if __name__ == "__main__":
